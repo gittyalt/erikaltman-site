@@ -202,6 +202,7 @@ main { padding-top: var(--nav-height); }
 }
 
 .h-display .tm {
+  font-family: var(--font-body);
   font-style: normal;
   font-size: max(0.055em, 8px);
   vertical-align: top;
