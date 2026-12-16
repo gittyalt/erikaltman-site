@@ -1,0 +1,12 @@
+{
+  "_notes": "MarIntel newsletter archive. Newest first. For each issue sent through Active Pipe, add an entry with the issue's web-version URL. Remove the placeholder once the first real issue is added.",
+  "newsletters": [
+    {
+      "title": "Coming Soon",
+      "date": "",
+      "summary": "The first MarIntel newsletter is on its way.",
+      "url": "",
+      "placeholder": true
+    }
+  ]
+}

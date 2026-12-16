@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarIntel Newsletters | Erik Altman</title>
+  <meta name="description" content="Current and past MarIntel newsletters: Marin County real estate market intelligence from Erik Altman.">
+  <!-- SEO -->
+  <link rel="canonical" href="https://erikaltman.com/newsletters">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Erik Altman Properties">
+  <meta property="og:title" content="MarIntel Newsletters | Erik Altman">
+  <meta property="og:description" content="Current and past MarIntel newsletters: Marin County real estate market intelligence from Erik Altman.">
+  <meta property="og:url" content="https://erikaltman.com/newsletters">
+  <meta property="og:image" content="https://erikaltman.com/images/photos/46-birch/06.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css?v=20261216a">
+  <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="images/blvd-mark.svg" alt="" class="nav-mark" width="35" height="38"><span class="nav-logo-text"><span class="nav-name">Erik Altman</span><span class="nav-tagline">Luxury Marin Real Estate</span></span></a>
+      <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Meet Erik</a></li>
+        <li><a href="properties.html">Properties</a></li>
+        <li><a href="marintel.html" class="active">MarIntel</a></li>
+        <li><a href="developments.html">Developments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section">
+
+      <div class="marintel-header fade-up">
+        <a href="marintel.html" class="marintel-sublink"><span aria-hidden="true">&larr;</span> MarIntel</a>
+        <div class="eyebrow">MarIntel</div>
+        <h1 class="h-display">Newsletters</h1>
+        <div class="marintel-towns">
+          Current and past issues
+        </div>
+      </div>
+
+      <ul class="newsletter-list fade-up d1" id="newsletter-list"></ul>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">ERIK ALTMAN</div>
+        <p class="footer-tagline">Marin County real estate, considered with care.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:4156719923">415.671.9923</a></li>
+          <li><a href="mailto:erik@boulevardmarin.com">erik@boulevardmarin.com</a></li>
+          <li>DRE# 02212282</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/erikaltmanproperties/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/erik-altman/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="contact.html">Get in Touch</a></li>
+        </ul>
+        <div class="footer-preferred-source" google-add-preferred-source-btn data-theme="dark" data-lang="en"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Erik Altman · All Rights Reserved</span>
+      <span>Boulevard Real Estate · CA DRE# 02014153</span>
+    </div>
+  </footer>
+
+  <script src="js/site.js?v=20261119b"></script>
+  <script>
+    (async () => {
+      const list = document.getElementById('newsletter-list');
+      const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const fmtDate = (d) => {
+        if (!d) return '';
+        const dt = new Date(d + 'T12:00:00');
+        return isNaN(dt) ? esc(d) : dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      };
+      let items = [];
+      try {
+        const res = await fetch('data/newsletters.json');
+        items = (await res.json()).newsletters || [];
+      } catch (e) {
+        console.error('Failed to load newsletters.json', e);
+      }
+      if (!items.length) items = [{ title: 'Coming Soon', placeholder: true }];
+      list.innerHTML = items.map(n => {
+        const soon = n.placeholder || !n.url;
+        const inner = `
+          <div class="newsletter-date">${soon && !n.date ? 'Upcoming' : fmtDate(n.date)}</div>
+          <div>
+            <div class="newsletter-title">${esc(n.title)}</div>
+            ${n.summary ? `<p class="newsletter-summary">${esc(n.summary)}</p>` : ''}
+          </div>
+          <div class="newsletter-action">${soon ? '' : 'Read <span aria-hidden="true">&rarr;</span>'}</div>`;
+        return soon
+          ? `<li><div class="newsletter-item is-soon">${inner}</div></li>`
+          : `<li><a class="newsletter-item" href="${esc(n.url)}" target="_blank" rel="noopener">${inner}</a></li>`;
+      }).join('');
+    })();
+  </script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1208,3 +1208,67 @@ a.review-name:hover { color: var(--canyon-brick); }
 
 /* Google Preferred Sources button (rendered by news.google.com publisher.js) */
 .footer-preferred-source { margin-top: 22px; min-height: 40px; }
+
+/* ---------- MarIntel: Newsletters link + archive ---------- */
+.marintel-header { position: relative; }
+.marintel-sublink {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--slate);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--hairline);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.marintel-sublink:hover { color: var(--canyon-brick); border-color: var(--canyon-brick); }
+
+.newsletter-list { list-style: none; border-top: 1px solid var(--hairline); }
+.newsletter-item {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: 32px;
+  align-items: baseline;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: inherit;
+  text-decoration: none;
+}
+a.newsletter-item:hover .newsletter-title { color: var(--canyon-brick); }
+.newsletter-date {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--slate-soft);
+}
+.newsletter-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.15;
+  color: var(--slate);
+  transition: color 0.2s ease;
+}
+.newsletter-summary {
+  font-size: 15px;
+  color: var(--slate-soft);
+  margin-top: 8px;
+  max-width: 70ch;
+}
+.newsletter-action {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--canyon-brick);
+  white-space: nowrap;
+}
+.newsletter-item.is-soon .newsletter-title { font-style: italic; color: var(--slate-soft); }
+.newsletter-item.is-soon .newsletter-action { color: var(--slate-soft); }
+
+@media (max-width: 768px) {
+  .marintel-sublink { position: static; display: inline-block; margin-bottom: 24px; }
+  .newsletter-item { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
+}
