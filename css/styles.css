@@ -204,12 +204,12 @@ main { padding-top: var(--nav-height); }
 .h-display .tm {
   font-family: var(--font-body);
   font-style: normal;
-  font-size: max(0.055em, 8px);
+  font-size: max(0.14em, 11px);
   vertical-align: top;
   position: relative;
-  top: 0.9em;
+  top: 0.6em;
   line-height: 1;
-  margin-left: 0.06em;
+  margin-left: 0.35em;
   letter-spacing: 0;
 }
 
